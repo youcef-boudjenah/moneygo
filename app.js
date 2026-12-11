@@ -408,13 +408,18 @@
     goalEur: 1420,
     goalTargetEur: 2500,
     txs: [
-      { id: 1, cat: "food", name: "Organic Market", baseEur: 42.5, day: "Today" },
-      { id: 2, cat: "coffee", name: "Morning Espresso", baseEur: 3.8, day: "Today" },
-      { id: 3, cat: "transport", name: "City Metro Pass", baseEur: 28.0, day: "Yesterday" },
-      { id: 4, cat: "food", name: "Fresh Bakery & Lunch", baseEur: 19.4, day: "Yesterday" },
-      { id: 5, cat: "shopping", name: "Home Essentials", baseEur: 64.0, day: "Yesterday" },
+      { id: 1, cat: "food", names: { en: "Organic Market", fr: "Marché bio", ar: "سوق عضوي" }, baseEur: 42.5, day: "Today" },
+      { id: 2, cat: "coffee", names: { en: "Morning Espresso", fr: "Café du matin", ar: "قهوة الصباح" }, baseEur: 3.8, day: "Today" },
+      { id: 3, cat: "transport", names: { en: "City Metro Pass", fr: "Pass métro", ar: "بطاقة الميترو" }, baseEur: 28.0, day: "Yesterday" },
+      { id: 4, cat: "food", names: { en: "Fresh Bakery & Lunch", fr: "Boulangerie & déjeuner", ar: "مخبز وغداء" }, baseEur: 19.4, day: "Yesterday" },
+      { id: 5, cat: "shopping", names: { en: "Home Essentials", fr: "Achats maison", ar: "مستلزمات المنزل" }, baseEur: 64.0, day: "Yesterday" },
     ],
   };
+
+  function txTitle(tx) {
+    if (tx.names) return tx.names[state.lang] || tx.names.en;
+    return tx.name || "";
+  }
 
   function t(key) {
     const dict = I18N[state.lang] || I18N.en;
@@ -528,12 +533,12 @@
         </div>
         <div class="sim-list">
           ${state.txs
-            .slice(0, 3)
+            .slice(0, 2)
             .map(
               (tx) => `
             <div class="sim-tx">
               <div class="sim-tx-meta">
-                <span class="sim-tx-name">${tx.name}</span>
+                <span class="sim-tx-name">${txTitle(tx)}</span>
                 <span class="sim-tx-sub">${catLabel(tx.cat)}</span>
               </div>
               <span class="sim-tx-amount tnum">-${formatMoney(tx.baseEur)}</span>
@@ -556,7 +561,7 @@
               (tx) => `
             <div class="sim-tx">
               <div class="sim-tx-meta">
-                <span class="sim-tx-name">${tx.name}</span>
+                <span class="sim-tx-name">${txTitle(tx)}</span>
                 <span class="sim-tx-sub">${catLabel(tx.cat)}</span>
               </div>
               <span class="sim-tx-amount tnum">-${formatMoney(tx.baseEur)}</span>
@@ -574,7 +579,7 @@
               (tx) => `
             <div class="sim-tx">
               <div class="sim-tx-meta">
-                <span class="sim-tx-name">${tx.name}</span>
+                <span class="sim-tx-name">${txTitle(tx)}</span>
                 <span class="sim-tx-sub">${catLabel(tx.cat)}</span>
               </div>
               <span class="sim-tx-amount tnum">-${formatMoney(tx.baseEur)}</span>
@@ -682,16 +687,16 @@
         const input = document.getElementById("simAmountInput");
         const raw = Number(input ? input.value : 14.5);
         const amountEur = Math.max(0.5, isFinite(raw) ? raw / CURRENCIES[state.currency].scale : 10);
-        const titleMap = {
-          food: state.lang === "fr" ? "Déjeuner rapide" : state.lang === "ar" ? "غداء سريع" : "Quick Lunch",
-          coffee: state.lang === "fr" ? "Pause café" : state.lang === "ar" ? "قهوة سريعة" : "Coffee Break",
-          transport: state.lang === "fr" ? "Trajet ville" : state.lang === "ar" ? "تنقل يومي" : "City Ride",
-          shopping: state.lang === "fr" ? "Achats divers" : state.lang === "ar" ? "مشتريات" : "Store Run",
+        const namesByCat = {
+          food: { en: "Quick Lunch", fr: "Déjeuner rapide", ar: "غداء سريع" },
+          coffee: { en: "Coffee Break", fr: "Pause café", ar: "قهوة سريعة" },
+          transport: { en: "City Ride", fr: "Trajet ville", ar: "تنقل يومي" },
+          shopping: { en: "Store Run", fr: "Achats divers", ar: "مشتريات" },
         };
         state.txs.unshift({
           id: Date.now(),
           cat: state.selectedCat,
-          name: titleMap[state.selectedCat] || "Expense",
+          names: namesByCat[state.selectedCat] || { en: "Expense", fr: "Dépense", ar: "مصروف" },
           baseEur: amountEur,
           day: "Today",
         });
