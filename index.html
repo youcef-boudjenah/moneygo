@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MoneyGo — Where Did My Money Go? | Personal Expense & Budget Tracker for Android</title>
+  <meta name="description" content="Log any expense in 3 seconds, read clear local spending insights, hit Savings Goals, and protect your privacy offline on Android." />
+  <link rel="canonical" href="https://youcef-boudjenah.github.io/moneygo/" />
+  <link rel="icon" type="image/png" href="assets/icon-512.png" />
+
+  <!-- Open Graph & Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="MoneyGo — Where Did My Money Go?" />
+  <meta property="og:description" content="Understand your spending, control your money, and build better financial habits offline on Android." />
+  <meta property="og:url" content="https://youcef-boudjenah.github.io/moneygo/" />
+  <meta property="og:image" content="https://youcef-boudjenah.github.io/moneygo/assets/feature-graphic.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="MoneyGo — Where Did My Money Go?" />
+  <meta name="twitter:description" content="3-second expense logging, Money Diary, Savings Goals & offline privacy for Android." />
+  <meta name="twitter:image" content="https://youcef-boudjenah.github.io/moneygo/assets/feature-graphic.png" />
+  <meta name="theme-color" content="#16A085" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <img src="assets/icon-512.png" alt="MoneyGo logo" width="36" height="36" />
+        <span>MoneyGo</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#features" data-i18n="nav_features">Features</a>
+        <a href="#calculator" data-i18n="nav_calculator">Savings Calculator</a>
+        <a href="#plans" data-i18n="nav_plans">Free vs Pro</a>
+        <a href="#faq" data-i18n="nav_faq">FAQ</a>
+      </nav>
+
+      <div class="header-controls">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="fr">FR</button>
+          <button type="button" class="lang-btn" data-lang="ar">AR</button>
+        </div>
+        <button id="themeToggle" type="button" class="icon-btn" aria-label="Toggle dark theme"></button>
+        <a class="btn btn-primary btn-sm header-cta-desktop" href="https://play.google.com/store/apps/details?id=com.youcefboudjenah.moneygo" target="_blank" rel="noopener" data-i18n="nav_get_app">Install App</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 data-i18n="hero_title">See where every coin goes in seconds.</h1>
+          <p class="hero-lead" data-i18n="hero_lead">
+            Log an expense in 3 seconds, read plain-English answers to "Where Did My Money Go?", and hit your savings goals — completely offline and private on Android.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn play-cta" href="https://play.google.com/store/apps/details?id=com.youcefboudjenah.moneygo" target="_blank" rel="noopener">
+              <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#4285F4" d="M3.6 2.3c-.4.4-.6 1-.6 1.8v15.8c0 .8.2 1.4.6 1.8l.1.1 8.9-8.9v-.2L3.7 2.2l-.1.1z"/>
+                <path fill="#34A853" d="m15.6 15.8-3-3v-.2l3-3 .1.1 3.5 2c1 .6 1 1.5 0 2l-3.5 2-.1.1z"/>
+                <path fill="#FBBC05" d="m15.7 15.7-3.1-3.1-9 9c.3.4.9.4 1.6 0l10.5-5.9z"/>
+                <path fill="#EA4335" d="M15.7 8.3 5.2 2.4c-.7-.4-1.3-.3-1.6 0l9 9 3.1-3.1z"/>
+              </svg>
+              <span class="play-cta-meta">
+                <span class="play-cta-sub" data-i18n="cta_get_it">Get it on</span>
+                <span class="play-cta-main" data-i18n="cta_google_play">Google Play</span>
+              </span>
+            </a>
+
+            <button id="openQrModal" type="button" class="btn btn-secondary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zm4 4h3v3h-3zm-4 2h2m4-6v2"/>
+              </svg>
+              <span data-i18n="cta_qr">Scan QR on Phone</span>
+            </button>
+          </div>
+
+          <ul class="hero-trust">
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span data-i18n="trust_offline">100% offline-first • No bank logins</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span data-i18n="trust_langs">EN • FR • AR (RTL) • ES • DE</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span data-i18n="trust_size">Android 9+ • Lightweight 17 MB</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="sim-wrap">
+          <div class="phone-frame" aria-label="Interactive MoneyGo app preview">
+            <div class="phone-screen">
+              <div class="phone-statusbar">
+                <div class="phone-brand">
+                  <img src="assets/icon-512.png" alt="MoneyGo" width="22" height="22" />
+                  <span>MoneyGo</span>
+                </div>
+                <div class="currency-switch" role="group" aria-label="Preview currency">
+                  <button type="button" class="curr-btn active" data-curr="EUR">EUR</button>
+                  <button type="button" class="curr-btn" data-curr="DZD">DZD</button>
+                  <button type="button" class="curr-btn" data-curr="USD">USD</button>
+                </div>
+              </div>
+
+              <div id="simBody" class="phone-body"></div>
+
+              <div class="phone-glass-dock" role="tablist" aria-label="Simulator views">
+                <button type="button" class="dock-btn active" data-sim-tab="home" data-i18n="sim_tab_home">Home</button>
+                <button type="button" class="dock-btn" data-sim-tab="diary" data-i18n="sim_tab_diary">Diary</button>
+                <button type="button" class="dock-btn" data-sim-tab="goals" data-i18n="sim_tab_goals">Goals</button>
+              </div>
+            </div>
+          </div>
+          <p class="sim-caption-note" data-i18n="sim_caption">Interactive preview — tap categories or add an expense to watch budgets and insights recalculate live.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="proof-band" aria-label="Key metrics">
+      <div class="container proof-grid">
+        <div class="proof-item">
+          <span class="proof-value tnum" data-i18n="proof_1_val">3 sec</span>
+          <span class="proof-label" data-i18n="proof_1_lbl">Built-in numpad expense entry</span>
+        </div>
+        <div class="proof-item">
+          <span class="proof-value" data-i18n="proof_2_val">5 locales</span>
+          <span class="proof-label" data-i18n="proof_2_lbl">Native English, French, Arabic RTL, Spanish & German</span>
+        </div>
+        <div class="proof-item">
+          <span class="proof-value tnum" data-i18n="proof_3_val">0 servers</span>
+          <span class="proof-label" data-i18n="proof_3_lbl">Your ledger stays private on your device</span>
+        </div>
+        <div class="proof-item">
+          <span class="proof-value" data-i18n="proof_4_val">16 KB ready</span>
+          <span class="proof-label" data-i18n="proof_4_lbl">Engineered for Android 16 & modern devices</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="sec_features_title">Built for daily life, not spreadsheets.</h2>
+          <p data-i18n="sec_features_desc">Most finance apps feel overwhelming after week one. MoneyGo strips away friction so tracking stays effortless.</p>
+        </div>
+
+        <div class="feature-rows">
+          <article class="feature-row">
+            <div class="feature-copy">
+              <h3 data-i18n="f1_title">Three taps from pocket to logged.</h3>
+              <p data-i18n="f1_body">Open Add Expense and your large amount display, built-in tactile numpad, and smart category chips appear immediately. No waiting for keyboards or slow menus.</p>
+              <ul class="feature-bullets">
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>
+                  <span data-i18n="f1_b1">Instant math keypad (+, -, clean decimal support)</span>
+                </li>
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>
+                  <span data-i18n="f1_b2">Multi-currency wallets with live and manual exchange rates</span>
+                </li>
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>
+                  <span data-i18n="f1_b3">Home-screen widgets & Quick Settings tile for instant logging</span>
+                </li>
+              </ul>
+            </div>
+            <div class="feature-media feature-panel">
+              <div class="mini-diary-day">
+                <div class="mini-diary-header">
+                  <span>EUR • Cash Wallet</span>
+                  <span class="tnum" style="color:var(--mint);">0.3s input</span>
+                </div>
+                <div class="sim-hero-card" style="padding:18px;border-radius:18px;">
+                  <div class="sim-caption">Add Expense</div>
+                  <div class="sim-spent tnum" style="margin:2px 0 0;">€18.50</div>
+                </div>
+                <div class="cat-pills" style="margin:4px 0 0;">
+                  <span class="cat-pill active" data-i18n="diary_food">Food</span>
+                  <span class="cat-pill" data-i18n="diary_transport">Transport</span>
+                  <span class="cat-pill" data-i18n="diary_shopping">Shopping</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="feature-row reverse">
+            <div class="feature-copy">
+              <h3 data-i18n="f2_title">Money Diary tells the story behind your balance.</h3>
+              <p data-i18n="f2_body">Instead of drowning you in complex wall-street charts, MoneyGo groups expenses day by day and explains top spending drivers locally on your phone.</p>
+              <ul class="feature-bullets">
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>
+                  <span data-i18n="f2_b1">Local rule-based insights highlight budget risks early</span>
+                </li>
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>
+                  <span data-i18n="f2_b2">Previous-month comparisons across weekly, monthly & yearly views</span>
+                </li>
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>
+                  <span data-i18n="f2_b3">One-tap privacy-safe text review ready to share without leaking balances</span>
+                </li>
+              </ul>
+            </div>
+            <div class="feature-media feature-panel">
+              <div class="mini-diary-day">
+                <div class="mini-bar-row">
+                  <span data-i18n="diary_food">Food</span>
+                  <div class="mini-bar-track"><div class="mini-bar-fill" style="width:76%;"></div></div>
+                  <strong class="tnum">38%</strong>
+                </div>
+                <div class="mini-bar-row">
+                  <span data-i18n="diary_shopping">Shopping</span>
+                  <div class="mini-bar-track"><div class="mini-bar-fill coral" style="width:52%;"></div></div>
+                  <strong class="tnum">26%</strong>
+                </div>
+                <div class="mini-bar-row">
+                  <span data-i18n="diary_transport">Transport</span>
+                  <div class="mini-bar-track"><div class="mini-bar-fill navy" style="width:36%;"></div></div>
+                  <strong class="tnum">18%</strong>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="feature-row">
+            <div class="feature-copy">
+              <h3 data-i18n="f3_title">Savings Goals, Budget Guard & full local ownership.</h3>
+              <p data-i18n="f3_body">Set dedicated jars for your emergency fund or upcoming trip, configure alerts at 70%, 80%, or 90% of any budget, and export clean CSV or ZIP archives anytime.</p>
+              <ul class="feature-bullets">
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>
+                  <span data-i18n="f3_b1">Custom recurring bills & subscriptions reminders</span>
+                </li>
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>
+                  <span data-i18n="f3_b2">Biometric lock & one-tap hide balances on Home</span>
+                </li>
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>
+                  <span data-i18n="f3_b3">Zero account signup required — works offline anywhere</span>
+                </li>
+              </ul>
+            </div>
+            <div class="feature-media feature-panel">
+              <div class="mini-diary-day">
+                <div class="mini-diary-header">
+                  <span data-i18n="sim_goal_name">Emergency Reserve</span>
+                  <span class="tnum" style="color:var(--mint);">€1,420 / €2,500</span>
+                </div>
+                <div class="sim-goal-bar"><div class="sim-goal-fill" style="width:57%;"></div></div>
+                <div class="sim-tx" style="padding:8px 0 0;border:0;">
+                  <span class="sim-tx-sub">Budget Guard Alert • 80%</span>
+                  <span class="sim-tx-sub" style="color:var(--mint);font-weight:700;">AES-Protected Backup</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="calculator" class="section calc-band">
+      <div class="container calc-grid">
+        <div>
+          <div class="section-head" style="margin-bottom:0;">
+            <h2 data-i18n="calc_title">How much silently slips away each year?</h2>
+            <p data-i18n="calc_desc">Tiny untracked coffees, impulse delivery fees, and forgotten subscriptions add up quietly. Slide to estimate what clarity puts back in your pocket.</p>
+          </div>
+          <div class="slider-group">
+            <div>
+              <div class="slider-label">
+                <label for="dailyLeakSlider" data-i18n="calc_daily_lbl">Daily small untracked spending</label>
+                <span id="dailyLeakVal" class="tnum">€5.00</span>
+              </div>
+              <input id="dailyLeakSlider" type="range" min="1" max="30" step="1" value="5" />
+            </div>
+            <div>
+              <div class="slider-label">
+                <label for="subsLeakSlider" data-i18n="calc_subs_lbl">Unused subscriptions / monthly leaks</label>
+                <span id="subsLeakVal" class="tnum">€25.00</span>
+              </div>
+              <input id="subsLeakSlider" type="range" min="0" max="150" step="5" value="25" />
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-result">
+          <div class="sim-caption" data-i18n="calc_out_label">Estimated annual savings potential</div>
+          <div id="annualLeakVal" class="calc-big tnum">€2,125.00</div>
+          <p class="calc-meta" data-i18n="trust_offline">100% offline-first • No bank logins</p>
+          <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.youcefboudjenah.moneygo" target="_blank" rel="noopener" data-i18n="calc_cta">Start tracking with MoneyGo</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="plans" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="plans_title">Everything you need to start, free forever.</h2>
+          <p data-i18n="plans_desc">All core budgeting, wallets, Money Diary, and offline privacy features work free. Upgrade to MoneyGo Premium whenever you want zero ads and full exports.</p>
+        </div>
+
+        <div class="compare-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th data-i18n="tbl_feature">Capability</th>
+                <th data-i18n="tbl_free">MoneyGo Free</th>
+                <th class="col-pro" data-i18n="tbl_pro">MoneyGo Premium</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="row1_f">3-second expense, income & transfer logging</td>
+                <td data-i18n="row1_free">Unlimited</td>
+                <td class="col-pro" data-i18n="row1_pro">Unlimited</td>
+              </tr>
+              <tr>
+                <td data-i18n="row2_f">Money Diary & Where Did My Money Go insights</td>
+                <td data-i18n="row2_free">Included</td>
+                <td class="col-pro" data-i18n="row2_pro">Included + Deep Comparisons</td>
+              </tr>
+              <tr>
+                <td data-i18n="row3_f">Wallets, Budgets & Savings Goals</td>
+                <td data-i18n="row3_free">Core limits</td>
+                <td class="col-pro" data-i18n="row3_pro">Unlimited wallets, goals & custom categories</td>
+              </tr>
+              <tr>
+                <td data-i18n="row4_f">Ads & privacy experience</td>
+                <td data-i18n="row4_free">Non-intrusive, consent-based (or 24h Rewarded Ad-Free)</td>
+                <td class="col-pro" data-i18n="row4_pro">100% Ad-Free everywhere</td>
+              </tr>
+              <tr>
+                <td data-i18n="row5_f">Full CSV / ZIP & Financial Reports Export</td>
+                <td data-i18n="row5_free">ZIP Backup</td>
+                <td class="col-pro" data-i18n="row5_pro">Full CSV + Advanced Reports</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section" style="padding-top:16px;">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="faq_title">Common questions before you install</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary data-i18n="q1">Do I need to link my bank account or create a cloud profile?</summary>
+            <p data-i18n="a1">No. MoneyGo is built offline-first. You never share bank passwords or register an account—everything is stored safely on your Android phone.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="q2">Which currencies and languages are supported?</summary>
+            <p data-i18n="a2">MoneyGo supports world currencies (EUR, USD, DZD, GBP, SAR, AED, MAD, JPY, and more) with custom exchange rates and full localization in English, French, Arabic (full RTL), Spanish, and German.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="q3">How does MoneyGo make money without annoying users?</summary>
+            <p data-i18n="a3">Ads never appear during transaction entry or budget editing. Free users can also watch one optional short video for a 24-hour ad-free pass, or subscribe to MoneyGo Premium monthly/yearly on Google Play.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="q4">Can I export or erase all my data anytime?</summary>
+            <p data-i18n="a4">Yes. Export your full ledger to CSV or ZIP backup, or permanently delete all local data in one tap under Profile → Privacy & Data.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:16px;">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <h2 data-i18n="banner_title">Ready to know where your money goes?</h2>
+            <p data-i18n="banner_desc">Install MoneyGo on Android and log your first expense in under 5 seconds.</p>
+            <div class="hero-actions" style="margin-bottom:0;">
+              <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.youcefboudjenah.moneygo" target="_blank" rel="noopener">
+                <span data-i18n="cta_google_play">Google Play</span>
+              </a>
+              <button id="openQrModalFooter" type="button" class="btn btn-secondary" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.28);" data-i18n="cta_qr">Scan QR on Phone</button>
+            </div>
+          </div>
+          <img class="cta-banner-media" src="assets/feature-graphic.png" alt="MoneyGo Android App Preview" width="1024" height="500" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand">
+            <img src="assets/icon-512.png" alt="MoneyGo" width="32" height="32" />
+            <span>MoneyGo</span>
+          </div>
+          <p style="max-width:38ch;margin-top:10px;" data-i18n="hero_lead">
+            Log an expense in 3 seconds, read plain-English answers to "Where Did My Money Go?", and hit your savings goals — completely offline and private on Android.
+          </p>
+        </div>
+        <div>
+          <strong data-i18n="footer_product">Product</strong>
+          <ul class="footer-links">
+            <li><a href="#features" data-i18n="nav_features">Features</a></li>
+            <li><a href="#calculator" data-i18n="nav_calculator">Savings Calculator</a></li>
+            <li><a href="#plans" data-i18n="nav_plans">Free vs Pro</a></li>
+            <li><a href="https://play.google.com/store/apps/details?id=com.youcefboudjenah.moneygo" target="_blank" rel="noopener">Google Play Store</a></li>
+          </ul>
+        </div>
+        <div>
+          <strong data-i18n="footer_legal">Compliance &amp; Trust</strong>
+          <ul class="footer-links">
+            <li><a href="privacy-policy.html" data-i18n="footer_privacy">Privacy Policy</a></li>
+            <li><a href="terms.html" data-i18n="footer_terms">Terms of Service</a></li>
+            <li><a href="data-deletion.html" data-i18n="footer_delete">Data Deletion</a></li>
+            <li><a href="support.html" data-i18n="footer_support">Help &amp; Support</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span data-i18n="footer_copy">© 2026 MoneyGo • Crafted by Youcef Boudjenah</span>
+        <span>
+          <a href="https://youcef-boudjenah.github.io/">youcef-boudjenah.github.io</a> •
+          <a href="mailto:boudjenahyoucef22@gmail.com">boudjenahyoucef22@gmail.com</a> •
+          <a href="https://wa.me/213559905367" target="_blank" rel="noopener">WhatsApp</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="qrModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+    <div class="modal-dialog">
+      <h3 id="qrModalTitle" style="margin:0 0 6px;" data-i18n="modal_title">Install MoneyGo on Android</h3>
+      <p style="margin:0;color:var(--text-secondary);font-size:0.92rem;" data-i18n="modal_desc">Point your phone camera at the QR code to open MoneyGo on Google Play Store.</p>
+      <div id="qrContainer" class="qr-box"></div>
+      <div class="modal-actions">
+        <button id="copyPlayLink" type="button" class="btn btn-secondary btn-sm" data-i18n="modal_copy">Copy Link</button>
+        <a class="btn btn-primary btn-sm" href="https://play.google.com/store/apps/details?id=com.youcefboudjenah.moneygo" target="_blank" rel="noopener" data-i18n="modal_open">Open Google Play</a>
+      </div>
+      <button id="closeQrModal" type="button" class="btn btn-sm" style="margin-top:10px;color:var(--text-muted);" aria-label="Close QR dialog">×</button>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

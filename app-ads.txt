@@ -1,0 +1,2 @@
+# Host this file at the root of your developer website: https://youcef-boudjenah.github.io/app-ads.txt
+google.com, pub-7364296370841147, DIRECT, f08c47fec0942fa0
