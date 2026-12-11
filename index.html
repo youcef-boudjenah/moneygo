@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=2" />
 </head>
 <body>
   <header class="site-header">
@@ -47,7 +47,7 @@
           <button type="button" class="lang-btn" data-lang="ar">AR</button>
         </div>
         <button id="themeToggle" type="button" class="icon-btn" aria-label="Toggle dark theme"></button>
-        <a class="btn btn-primary btn-sm header-cta-desktop" href="https://github.com/youcef-boudjenah/moneygo/releases/latest/download/MoneyGo-v1.0.0.apk" download data-i18n="nav_get_app">Download APK</a>
+        <a class="btn btn-primary btn-sm header-cta-desktop apk-dl" href="https://github.com/youcef-boudjenah/moneygo/releases/latest/download/MoneyGo-v1.0.0.apk" download data-i18n="nav_get_app">Download APK</a>
       </div>
     </div>
   </header>
@@ -62,7 +62,7 @@
           </p>
 
           <div class="hero-actions">
-            <a class="btn play-cta" href="https://github.com/youcef-boudjenah/moneygo/releases/latest/download/MoneyGo-v1.0.0.apk" download>
+            <a class="btn play-cta apk-dl" href="https://github.com/youcef-boudjenah/moneygo/releases/latest/download/MoneyGo-v1.0.0.apk" download>
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M12 3v12m0 0-4-4m4 4 4-4"/>
                 <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
@@ -113,6 +113,7 @@
                 </div>
               </div>
 
+              <div id="simToast" class="sim-toast" role="status" aria-live="polite"></div>
               <div id="simBody" class="phone-body"></div>
 
               <div class="phone-glass-dock" role="tablist" aria-label="Simulator views">
@@ -156,7 +157,7 @@
         </div>
 
         <div class="feature-rows">
-          <article class="feature-row">
+          <article class="feature-row reveal">
             <div class="feature-copy">
               <h3 data-i18n="f1_title">Three taps from pocket to logged.</h3>
               <p data-i18n="f1_body">Open Add Expense and your large amount display, built-in tactile numpad, and smart category chips appear immediately. No waiting for keyboards or slow menus.</p>
@@ -194,7 +195,7 @@
             </div>
           </article>
 
-          <article class="feature-row reverse">
+          <article class="feature-row reverse reveal">
             <div class="feature-copy">
               <h3 data-i18n="f2_title">Money Diary tells the story behind your balance.</h3>
               <p data-i18n="f2_body">Instead of drowning you in complex wall-street charts, MoneyGo groups expenses day by day and explains top spending drivers locally on your phone.</p>
@@ -234,7 +235,7 @@
             </div>
           </article>
 
-          <article class="feature-row">
+          <article class="feature-row reveal">
             <div class="feature-copy">
               <h3 data-i18n="f3_title">Savings Goals, Budget Guard & full local ownership.</h3>
               <p data-i18n="f3_body">Set dedicated jars for your emergency fund or upcoming trip, configure alerts at 70%, 80%, or 90% of any budget, and export clean CSV or ZIP archives anytime.</p>
@@ -300,7 +301,7 @@
           <div class="sim-caption" data-i18n="calc_out_label">Estimated annual savings potential</div>
           <div id="annualLeakVal" class="calc-big tnum">€2,125.00</div>
           <p class="calc-meta" data-i18n="trust_offline">100% offline-first • No bank logins</p>
-          <a class="btn btn-primary" href="https://github.com/youcef-boudjenah/moneygo/releases/latest/download/MoneyGo-v1.0.0.apk" download data-i18n="calc_cta">Start tracking with MoneyGo</a>
+          <a id="calcCtaBtn" class="btn btn-primary apk-dl" href="https://github.com/youcef-boudjenah/moneygo/releases/latest/download/MoneyGo-v1.0.0.apk" download data-i18n="calc_cta">Start tracking with MoneyGo</a>
         </div>
       </div>
     </section>
@@ -324,28 +325,28 @@
             <tbody>
               <tr>
                 <td data-i18n="row1_f">3-second expense, income & transfer logging</td>
-                <td data-i18n="row1_free">Unlimited</td>
-                <td class="col-pro" data-i18n="row1_pro">Unlimited</td>
+                <td data-label="MoneyGo Free" data-i18n="row1_free">Unlimited</td>
+                <td class="col-pro" data-label="MoneyGo Premium" data-i18n="row1_pro">Unlimited</td>
               </tr>
               <tr>
                 <td data-i18n="row2_f">Money Diary & Where Did My Money Go insights</td>
-                <td data-i18n="row2_free">Included</td>
-                <td class="col-pro" data-i18n="row2_pro">Included + Deep Comparisons</td>
+                <td data-label="MoneyGo Free" data-i18n="row2_free">Included</td>
+                <td class="col-pro" data-label="MoneyGo Premium" data-i18n="row2_pro">Included + Deep Comparisons</td>
               </tr>
               <tr>
                 <td data-i18n="row3_f">Wallets, Budgets & Savings Goals</td>
-                <td data-i18n="row3_free">Core limits</td>
-                <td class="col-pro" data-i18n="row3_pro">Unlimited wallets, goals & custom categories</td>
+                <td data-label="MoneyGo Free" data-i18n="row3_free">Core limits</td>
+                <td class="col-pro" data-label="MoneyGo Premium" data-i18n="row3_pro">Unlimited wallets, goals & custom categories</td>
               </tr>
               <tr>
                 <td data-i18n="row4_f">Ads & privacy experience</td>
-                <td data-i18n="row4_free">Non-intrusive, consent-based (or 24h Rewarded Ad-Free)</td>
-                <td class="col-pro" data-i18n="row4_pro">100% Ad-Free everywhere</td>
+                <td data-label="MoneyGo Free" data-i18n="row4_free">Non-intrusive, consent-based (or 24h Rewarded Ad-Free)</td>
+                <td class="col-pro" data-label="MoneyGo Premium" data-i18n="row4_pro">100% Ad-Free everywhere</td>
               </tr>
               <tr>
                 <td data-i18n="row5_f">Full CSV / ZIP & Financial Reports Export</td>
-                <td data-i18n="row5_free">ZIP Backup</td>
-                <td class="col-pro" data-i18n="row5_pro">Full CSV + Advanced Reports</td>
+                <td data-label="MoneyGo Free" data-i18n="row5_free">ZIP Backup</td>
+                <td class="col-pro" data-label="MoneyGo Premium" data-i18n="row5_pro">Full CSV + Advanced Reports</td>
               </tr>
             </tbody>
           </table>
@@ -381,18 +382,37 @@
 
     <section class="section" style="padding-top:16px;">
       <div class="container">
-        <div class="cta-banner">
+        <div class="cta-banner reveal">
           <div>
             <h2 data-i18n="banner_title">Ready to know where your money goes?</h2>
             <p data-i18n="banner_desc">Install MoneyGo on Android and log your first expense in under 5 seconds.</p>
             <div class="hero-actions" style="margin-bottom:0;">
-              <a class="btn btn-primary" href="https://github.com/youcef-boudjenah/moneygo/releases/latest/download/MoneyGo-v1.0.0.apk" download>
+              <a class="btn btn-primary apk-dl" href="https://github.com/youcef-boudjenah/moneygo/releases/latest/download/MoneyGo-v1.0.0.apk" download>
                 <span data-i18n="cta_google_play">Download Android APK</span>
               </a>
               <button id="openQrModalFooter" type="button" class="btn btn-secondary" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.28);" data-i18n="cta_qr">Scan QR on Phone</button>
             </div>
           </div>
-          <img class="cta-banner-media" src="assets/feature-graphic.png" alt="MoneyGo Android App Preview" width="1024" height="500" />
+          <div class="install-steps-card">
+            <div class="install-verified-pill">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span data-i18n="step_badge">Verified Signed APK • v1.0.0 (15.8 MB)</span>
+            </div>
+            <ol class="install-steps-list">
+              <li class="install-step-item">
+                <span class="install-step-num">1</span>
+                <span data-i18n="step1_txt">Tap Download APK to save MoneyGo-v1.0.0.apk</span>
+              </li>
+              <li class="install-step-item">
+                <span class="install-step-num">2</span>
+                <span data-i18n="step2_txt">Open the file and allow install from browser once</span>
+              </li>
+              <li class="install-step-item">
+                <span class="install-step-num">3</span>
+                <span data-i18n="step3_txt">Launch MoneyGo offline — zero login needed</span>
+              </li>
+            </ol>
+          </div>
         </div>
       </div>
     </section>
@@ -447,12 +467,28 @@
       <div id="qrContainer" class="qr-box"></div>
       <div class="modal-actions">
         <button id="copyPlayLink" type="button" class="btn btn-secondary btn-sm" data-i18n="modal_copy">Copy Link</button>
-        <a class="btn btn-primary btn-sm" href="https://github.com/youcef-boudjenah/moneygo/releases/latest/download/MoneyGo-v1.0.0.apk" download data-i18n="modal_open">Download APK</a>
+        <a class="btn btn-primary btn-sm apk-dl" href="https://github.com/youcef-boudjenah/moneygo/releases/latest/download/MoneyGo-v1.0.0.apk" download data-i18n="modal_open">Download APK</a>
       </div>
       <button id="closeQrModal" type="button" class="btn btn-sm" style="margin-top:10px;color:var(--text-muted);" aria-label="Close QR dialog">×</button>
     </div>
   </div>
 
-  <script src="app.js" defer></script>
+  <div id="stickyInstallBar" class="sticky-install-bar" role="region" aria-label="Quick download">
+    <div class="sticky-install-meta">
+      <img src="assets/icon-512.png" alt="MoneyGo" width="36" height="36" />
+      <div class="sticky-install-text">
+        <strong>MoneyGo v1.0.0</strong>
+        <span data-i18n="sticky_sub">15.8 MB • Offline &amp; Free</span>
+      </div>
+    </div>
+    <div class="sticky-install-actions">
+      <a class="btn btn-primary btn-sm apk-dl" href="https://github.com/youcef-boudjenah/moneygo/releases/latest/download/MoneyGo-v1.0.0.apk" download data-i18n="nav_get_app">Download APK</a>
+      <button id="dismissStickyBar" type="button" class="sticky-dismiss" aria-label="Dismiss download bar">×</button>
+    </div>
+  </div>
+
+  <div id="downloadToast" class="download-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=2" defer></script>
 </body>
 </html>

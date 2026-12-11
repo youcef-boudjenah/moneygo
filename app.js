@@ -162,6 +162,13 @@
       cat_coffee: "Coffee",
       cat_transport: "Transport",
       cat_shopping: "Shopping",
+      step_badge: "Verified Signed APK • v1.0.0 (15.8 MB)",
+      step1_txt: "Tap Download APK to save MoneyGo-v1.0.0.apk",
+      step2_txt: "Open the file and allow install from browser once",
+      step3_txt: "Launch MoneyGo offline — zero login needed",
+      sticky_sub: "15.8 MB • Offline & Free",
+      sim_saved_toast: "Saved in 0.3s! Budget updated.",
+      download_toast: "Downloading MoneyGo-v1.0.0.apk (15.8 MB) — tap the file when done to install.",
     },
     fr: {
       nav_features: "Fonctionnalités",
@@ -279,6 +286,13 @@
       cat_coffee: "Café",
       cat_transport: "Transport",
       cat_shopping: "Achats",
+      step_badge: "APK signé et vérifié • v1.0.0 (15,8 Mo)",
+      step1_txt: "Touchez Télécharger APK pour enregistrer MoneyGo-v1.0.0.apk",
+      step2_txt: "Ouvrez le fichier et autorisez l'installation depuis le navigateur",
+      step3_txt: "Lancez MoneyGo hors ligne — sans compte requis",
+      sticky_sub: "15,8 Mo • Hors ligne & Gratuit",
+      sim_saved_toast: "Enregistré en 0,3 s ! Budget mis à jour.",
+      download_toast: "Téléchargement de MoneyGo-v1.0.0.apk (15,8 Mo) — ouvrez le fichier pour installer.",
     },
     ar: {
       nav_features: "المميزات",
@@ -396,6 +410,13 @@
       cat_coffee: "قهوة",
       cat_transport: "مواصلات",
       cat_shopping: "تسوق",
+      step_badge: "ملف APK موثق وموقع • v1.0.0 (15.8 MB)",
+      step1_txt: "اضغط تحميل APK لحفظ ملف MoneyGo-v1.0.0.apk",
+      step2_txt: "افتح الملف واسمح بالتثبيت من المتصفح مرة واحدة",
+      step3_txt: "ابدأ استخدام MoneyGo دون إنترنت وبدون تسجيل دخول",
+      sticky_sub: "15.8 MB • مجاني ودون اتصال",
+      sim_saved_toast: "تم الحفظ في 0.3 ثانية! تم تحديث الميزانية.",
+      download_toast: "جاري تحميل MoneyGo-v1.0.0.apk (15.8 MB) — افتح الملف بعد الاكتمال للتثبيت.",
     },
   };
 
@@ -466,6 +487,12 @@
       if (key) el.textContent = t(key);
     });
 
+    document.querySelectorAll(".compare-table tbody tr").forEach((tr) => {
+      const cells = tr.querySelectorAll("td");
+      if (cells[1]) cells[1].setAttribute("data-label", t("tbl_free"));
+      if (cells[2]) cells[2].setAttribute("data-label", t("tbl_pro"));
+    });
+
     document.querySelectorAll(".lang-btn").forEach((btn) => {
       btn.classList.toggle("active", btn.getAttribute("data-lang") === state.lang);
     });
@@ -474,13 +501,38 @@
     updateCalculator();
   }
 
+  let simToastTimer = null;
+  function showSimToast(msg) {
+    const el = document.getElementById("simToast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(simToastTimer);
+    simToastTimer = setTimeout(() => el.classList.remove("show"), 1800);
+  }
+
+  let dlToastTimer = null;
+  function showDownloadToast() {
+    const el = document.getElementById("downloadToast");
+    if (!el) return;
+    el.textContent = t("download_toast");
+    el.classList.add("show");
+    clearTimeout(dlToastTimer);
+    dlToastTimer = setTimeout(() => el.classList.remove("show"), 3600);
+  }
+
   function catLabel(cat) {
     return t("cat_" + cat);
   }
 
-  function renderSimulator() {
+  function renderSimulator(animateTab = false) {
     const bodyEl = document.getElementById("simBody");
     if (!bodyEl) return;
+    if (animateTab) {
+      bodyEl.classList.remove("sim-pane-enter");
+      void bodyEl.offsetWidth;
+      bodyEl.classList.add("sim-pane-enter");
+    }
 
     const totalBaseEur = 540 + state.txs.reduce((sum, tx) => sum + tx.baseEur, 0);
     const budgetEur = 1500;
@@ -633,6 +685,17 @@
     if (dailyOut) dailyOut.textContent = formatMoney(daily);
     if (subsOut) subsOut.textContent = formatMoney(subs);
     totalOut.textContent = formatMoney(annual);
+
+    const calcCta = document.getElementById("calcCtaBtn");
+    if (calcCta) {
+      const formattedAnnual = formatMoney(annual);
+      calcCta.textContent =
+        state.lang === "fr"
+          ? `Économisez ${formattedAnnual}/an — Télécharger APK`
+          : state.lang === "ar"
+          ? `وفّر ${formattedAnnual}/سنة — حمّل APK`
+          : `Keep ${formattedAnnual}/yr — Download APK`;
+    }
   }
 
   function renderQrSvg() {
@@ -680,7 +743,7 @@
       const dockBtn = e.target.closest(".dock-btn");
       if (dockBtn) {
         state.simTab = dockBtn.getAttribute("data-sim-tab") || "home";
-        renderSimulator();
+        renderSimulator(true);
         return;
       }
 
@@ -709,12 +772,26 @@
           day: "Today",
         });
         renderSimulator();
+        showSimToast(t("sim_saved_toast"));
         return;
       }
 
       if (e.target.closest("#simGoalTopUp")) {
         state.goalEur = Math.min(state.goalTargetEur, state.goalEur + 50);
         renderSimulator();
+        showSimToast(t("sim_saved_toast"));
+        return;
+      }
+
+      if (e.target.closest("#dismissStickyBar")) {
+        state.stickyDismissed = true;
+        const bar = document.getElementById("stickyInstallBar");
+        if (bar) bar.classList.remove("visible");
+        return;
+      }
+
+      if (e.target.closest(".apk-dl")) {
+        showDownloadToast();
         return;
       }
 
@@ -758,10 +835,41 @@
     });
   }
 
+  function initRevealAndStickyBar() {
+    const reveals = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("in-view");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      reveals.forEach((el) => observer.observe(el));
+    } else {
+      reveals.forEach((el) => el.classList.add("in-view"));
+    }
+
+    const bar = document.getElementById("stickyInstallBar");
+    if (bar) {
+      const updateBar = () => {
+        if (state.stickyDismissed) return;
+        bar.classList.toggle("visible", window.scrollY > 420);
+      };
+      window.addEventListener("scroll", updateBar, { passive: true });
+      updateBar();
+    }
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     applyTheme();
     renderQrSvg();
     applyTranslations();
     initEvents();
+    initRevealAndStickyBar();
   });
 })();
