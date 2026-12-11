@@ -1,43 +1,48 @@
 (function () {
   "use strict";
 
-  const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.youcefboudjenah.moneygo";
+  const APK_DOWNLOAD_URL =
+    "https://github.com/youcef-boudjenah/moneygo/releases/latest/download/MoneyGo-v1.0.0.apk";
 
-  // Verified 33x33 ISO-18004 Version 4-L QR matrix encoding PLAY_STORE_URL
+  // Verified 37x37 ISO-18004 Version 5-L QR matrix encoding APK_DOWNLOAD_URL
   const QR_ROWS = [
-    "111111100100101101110001001111111",
-    "100000100011111111011001101000001",
-    "101110101110101000010011001011101",
-    "101110100111001110101010001011101",
-    "101110100010011100111011001011101",
-    "100000100100000111111111001000001",
-    "111111101010101010101010101111111",
-    "000000001110110011000111100000000",
-    "111011111011110111100110011000100",
-    "010100010011010010101000111001001",
-    "111110110100000010001100010101011",
-    "001011000000111001111110001011010",
-    "001101100001110011011100011001001",
-    "110111010000100011001100111001101",
-    "111001110010010011100010011100011",
-    "010100001010110011110110101001010",
-    "011111110110110011011101111000011",
-    "110001010110110010001110011000101",
-    "011011100110001001000010010001011",
-    "000001001101011111110101110011010",
-    "010001100111010011001101111000011",
-    "000101001110100010001110111100101",
-    "101100111110001000001010011111011",
-    "010000000001110001111100100110010",
-    "100111110010111011100101111111000",
-    "000000001000100010001111100011011",
-    "111111101010110001000111101010111",
-    "100000101100110111011110100010000",
-    "101110101001110001001110111110000",
-    "101110100100100010101000110010110",
-    "101110101100000000101100100110111",
-    "100000101010111011111111101000010",
-    "111111101111110111001101100010011",
+    "1111111000100111011110110111001111111",
+    "1000001001000001001101111011101000001",
+    "1011101010010000100000011010001011101",
+    "1011101001001101111100111011001011101",
+    "1011101001001111011100010011001011101",
+    "1000001000111011111110011101001000001",
+    "1111111010101010101010101010101111111",
+    "0000000010010001011101110110000000000",
+    "1110111110001000110011101101111000100",
+    "1001010000011100100010001000111101101",
+    "1011001010111010110001000010110110001",
+    "1100110001001110111011111101101011001",
+    "1110101110010011110111001110111000001",
+    "1001000011110010000010001000101000101",
+    "1011111101100100110010001100000101011",
+    "1000100001010001010111011111100011010",
+    "1110101110101000010111011100011000001",
+    "1011000111111100010011001000111000101",
+    "1110111000011010100010100000010101011",
+    "1000100011001110111011111110101100010",
+    "0001011111110011110111001101111000011",
+    "1101010110010010001011101000101000001",
+    "1101001011000100101000001100111001011",
+    "0100000110110001011011000110000010010",
+    "1111011111101000000001000100111000011",
+    "0000110100011100010011001000111101101",
+    "1000001011111010110000000100001001111",
+    "0101110011101110111011101101101100010",
+    "1010111111110011110111011101111111000",
+    "0000000010110010000011100101100010011",
+    "1111111010000100010011100001101010111",
+    "1000001011010001011111101111100010001",
+    "1011101011001000011011011100111110011",
+    "1011101001111100000011101011100111100",
+    "1011101010111010100000000011100110111",
+    "1000001010001110111011001111100000010",
+    "1111111011110010010111101101111111011",
   ];
 
   const I18N = {
@@ -46,16 +51,17 @@
       nav_calculator: "Savings Calculator",
       nav_plans: "Free vs Pro",
       nav_faq: "FAQ",
-      nav_get_app: "Install App",
+      nav_get_app: "Download APK",
       hero_title: "See where every coin goes in seconds.",
       hero_lead:
         "Log an expense in 3 seconds, read plain-English answers to \"Where Did My Money Go?\", and hit your savings goals — completely offline and private on Android.",
-      cta_get_it: "Get it on",
-      cta_google_play: "Google Play",
+      cta_get_it: "Direct Install • v1.0.0 (15.8 MB)",
+      cta_google_play: "Download Android APK",
       cta_qr: "Scan QR on Phone",
+      install_note: "Open the downloaded APK and allow install once • Google Play Store coming soon",
       trust_offline: "100% offline-first • No bank logins",
       trust_langs: "EN • FR • AR (RTL) • ES • DE",
-      trust_size: "Android 9+ • Lightweight 17 MB",
+      trust_size: "Android 9+ • Signed APK 15.8 MB",
       sim_spent_month: "Spent this month",
       sim_budget_left: "left in budget",
       sim_quicklog_title: "Try 3-second expense entry right here:",
@@ -148,8 +154,8 @@
       footer_support: "Help & Support",
       footer_copy: "© 2026 MoneyGo • Crafted by Youcef Boudjenah",
       modal_title: "Install MoneyGo on Android",
-      modal_desc: "Point your phone camera at the QR code to open MoneyGo on Google Play Store.",
-      modal_open: "Open Google Play",
+      modal_desc: "Scan this QR code with your phone camera to download MoneyGo-v1.0.0.apk directly (Google Play coming soon).",
+      modal_open: "Download APK",
       modal_copy: "Copy Link",
       modal_copied: "Copied!",
       cat_food: "Food",
@@ -162,16 +168,17 @@
       nav_calculator: "Calculateur",
       nav_plans: "Gratuit vs Pro",
       nav_faq: "FAQ",
-      nav_get_app: "Installer",
+      nav_get_app: "Télécharger APK",
       hero_title: "Voyez où part votre argent en quelques secondes.",
       hero_lead:
         "Enregistrez une dépense en 3 secondes, obtenez des réponses claires à « Où est passé mon argent ? » et atteignez vos objectifs d'épargne — 100 % hors ligne sur Android.",
-      cta_get_it: "Télécharger sur",
-      cta_google_play: "Google Play",
+      cta_get_it: "Installation directe • v1.0.0 (15,8 Mo)",
+      cta_google_play: "Télécharger l'APK Android",
       cta_qr: "Scanner le QR Code",
+      install_note: "Ouvrez l'APK téléchargé puis autorisez l'installation • Google Play bientôt disponible",
       trust_offline: "100 % hors ligne • Aucun mot de passe bancaire",
       trust_langs: "FR • EN • AR (RTL) • ES • DE",
-      trust_size: "Android 9+ • Léger 17 Mo",
+      trust_size: "Android 9+ • APK signé 15,8 Mo",
       sim_spent_month: "Dépensé ce mois-ci",
       sim_budget_left: "restant sur le budget",
       sim_quicklog_title: "Testez la saisie en 3 secondes ici :",
@@ -264,8 +271,8 @@
       footer_support: "Aide et support",
       footer_copy: "© 2026 MoneyGo • Créé par Youcef Boudjenah",
       modal_title: "Installer MoneyGo sur Android",
-      modal_desc: "Scannez ce QR code avec votre téléphone pour ouvrir Google Play Store.",
-      modal_open: "Ouvrir Google Play",
+      modal_desc: "Scannez ce QR code pour télécharger MoneyGo-v1.0.0.apk directement (bientôt sur Google Play).",
+      modal_open: "Télécharger APK",
       modal_copy: "Copier le lien",
       modal_copied: "Copié !",
       cat_food: "Repas",
@@ -278,16 +285,17 @@
       nav_calculator: "حاسبة التوفير",
       nav_plans: "مجاني وبريميوم",
       nav_faq: "الأسئلة",
-      nav_get_app: "حمّل التطبيق",
+      nav_get_app: "تحميل APK",
       hero_title: "اعرف أين يذهب كل قرش في ثوانٍ.",
       hero_lead:
         "سجّل مصروفك في 3 ثوانٍ، احصل على إجابات واضحة لسؤال «أين ذهبت أموالي؟»، وحقّق أهداف ادخارك — بخصوصية كاملة دون اتصال بالإنترنت.",
-      cta_get_it: "متوفر على",
-      cta_google_play: "Google Play",
+      cta_get_it: "تحميل مباشر • v1.0.0 (15.8 MB)",
+      cta_google_play: "تحميل تطبيق أندرويد APK",
       cta_qr: "مسح رمز QR بالهاتف",
+      install_note: "افتح ملف APK بعد التحميل واسمح بالتثبيت مرة واحدة • قريباً على Google Play",
       trust_offline: "100% محلي دون اتصال • بدون ربط بنكي",
       trust_langs: "العربية (RTL) • الإنجليزية • الفرنسية • الإسبانية • الألمانية",
-      trust_size: "Android 9+ • خفيف 17 ميجابايت",
+      trust_size: "Android 9+ • ملف APK موثق 15.8 MB",
       sim_spent_month: "المصروف هذا الشهر",
       sim_budget_left: "متبقي من الميزانية",
       sim_quicklog_title: "جرّب تسجيل مصروف في 3 ثوانٍ هنا:",
@@ -380,8 +388,8 @@
       footer_support: "المساعدة والدعم",
       footer_copy: "© 2026 MoneyGo • تطوير يوسف بوجناح",
       modal_title: "تثبيت MoneyGo على أندرويد",
-      modal_desc: "وجّه كاميرا هاتفك نحو الرمز لفتح صفحة التطبيق على Google Play.",
-      modal_open: "فتح Google Play",
+      modal_desc: "وجّه كاميرا هاتفك نحو الرمز لتحميل ملف MoneyGo-v1.0.0.apk مباشرة (قريباً على Google Play).",
+      modal_open: "تحميل APK",
       modal_copy: "نسخ الرابط",
       modal_copied: "تم النسخ!",
       cat_food: "طعام",
@@ -641,7 +649,7 @@
         }
       }
     }
-    box.innerHTML = `<svg viewBox="0 0 ${view} ${view}" role="img" aria-label="QR Code to MoneyGo on Google Play"><rect width="${view}" height="${view}" fill="#ffffff"/><path d="${paths}" fill="#152B3C"/></svg>`;
+    box.innerHTML = `<svg viewBox="0 0 ${view} ${view}" role="img" aria-label="QR Code to download MoneyGo Android APK"><rect width="${view}" height="${view}" fill="#ffffff"/><path d="${paths}" fill="#152B3C"/></svg>`;
   }
 
   function initEvents() {
@@ -725,7 +733,7 @@
       if (e.target.closest("#copyPlayLink")) {
         const btn = document.getElementById("copyPlayLink");
         if (navigator.clipboard) {
-          navigator.clipboard.writeText(PLAY_STORE_URL).catch(() => {});
+          navigator.clipboard.writeText(APK_DOWNLOAD_URL).catch(() => {});
         }
         if (btn) {
           btn.textContent = t("modal_copied");
