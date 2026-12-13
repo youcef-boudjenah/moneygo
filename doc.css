@@ -1,0 +1,21 @@
+/* Shared look for the legal and support pages: the same type and palette as index.html */
+:root { --bg: #ffffff; --surface: #f3f3f3; --ink: #232323; --muted: #5a5a5a; --line: #e4e4e4; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.6 "Urbanist", system-ui, sans-serif; }
+a { color: inherit; text-underline-offset: 3px; }
+.container, .doc-wrap { width: min(100% - 48px, 760px); margin-inline: auto; }
+.site-header { position: sticky; top: 0; background: var(--bg); border-bottom: 1px solid var(--line); }
+.header-inner { display: flex; align-items: center; justify-content: space-between; min-height: 64px; width: min(100% - 48px, 1280px); }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 500; font-size: 20px; }
+.brand img { width: 28px; height: 28px; border-radius: 8px; }
+.btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--surface); text-decoration: none; font-weight: 500; transition: transform .15s; }
+.btn:hover { transform: translateY(-1px); } .btn:active { transform: translateY(1px); }
+.doc-page { padding: 56px 0 96px; }
+.doc-card { padding-block: 32px; border-bottom: 1px solid var(--line); }
+.doc-card:last-child { border-bottom: 0; }
+h1 { font-weight: 500; font-size: clamp(34px, 5vw, 52px); line-height: 1.05; letter-spacing: -0.03em; margin: 0 0 16px; }
+h2 { font-weight: 500; font-size: 26px; letter-spacing: -0.02em; margin: 0 0 12px; }
+h3 { font-weight: 600; font-size: 19px; margin: 24px 0 8px; }
+p, li { max-width: 64ch; }
+ul { padding-left: 20px; }
+li + li { margin-top: 6px; }
