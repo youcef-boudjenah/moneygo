@@ -1,0 +1,87 @@
+/* MoneyGo's own page styles, on top of system.css. Shared by the three languages. */
+:root {
+  --p-bg: #ffffff; --p-surface: #f1f5f4; --p-ink: #14231f; --p-muted: #5a6866;
+  --p-accent: #a1ffcb; --p-accent-ink: #14231f; --p-action: #08735c; --p-action-ink: #ffffff;
+  --p-inv-bg: #0c1a1d; --p-inv-surface: #15282c; --p-inv-ink: #ffffff; --p-inv-muted: #a9bab8;
+  --p-inv-accent: #a1ffcb; --p-inv-accent-ink: #14231f; --p-inv-action: #a1ffcb; --p-inv-action-ink: #14231f;
+  --font-display: "Readex Pro", system-ui, sans-serif; --font-text: "Readex Pro", system-ui, sans-serif;
+  --display-weight: 500; --display-tracking: -0.025em; --display-tracking-xl: -0.03em;
+}
+/* letter spacing tears joined Arabic letters apart */
+[dir=rtl] { --display-tracking: 0em; --display-tracking-xl: 0em; }
+[dir=rtl] h1, [dir=rtl] h2 { line-height: 1.3; }
+[dir=rtl] .m-arrow { transform: scaleX(-1); }
+
+/* system.css locks each section to one screen, which overlaps on short windows: size to content instead */
+main > section.section:not(.hero), footer.closing { display: block; height: auto; min-height: 0; padding-block: 104px 88px; }
+main > section.section:not(.hero) > .wrap, footer.closing > .wrap { height: auto; }
+main > section.hero.hero--split { display: grid; grid-template-columns: minmax(0, 1fr); height: auto; min-height: 100svh; }
+main > section.hero.hero--split > .wrap { height: auto; }
+.hero h1 { font-size: clamp(38px, 4.5vw, 64px); }
+
+.phone { width: var(--pw, 280px); max-width: 100%; border: 8px solid #0b1116; border-radius: 38px; overflow: hidden; background: #0b1116; box-shadow: 0 40px 80px -34px rgba(0, 0, 0, .6); flex: none; }
+.phone img { display: block; width: 100%; height: auto; border-radius: 30px; }
+.glass { color: #fff; padding: 16px 18px; border-radius: 24px; border: 1px solid rgba(255, 255, 255, .5); background: linear-gradient(135deg, rgba(255, 255, 255, .36), rgba(255, 255, 255, .14)); -webkit-backdrop-filter: blur(20px) saturate(1.4) brightness(.5); backdrop-filter: blur(20px) saturate(1.4) brightness(.5); box-shadow: 0 24px 60px -24px rgba(0, 0, 0, .7), inset 0 1px 0 rgba(255, 255, 255, .6); }
+.glass__row { display: flex; align-items: center; gap: 12px; }
+.glass__row > span { flex: 1; line-height: 1.4; }
+.glass b { display: block; font-weight: 600; }
+.glass small { font-size: 13px; }
+.glass strong { white-space: nowrap; font-weight: 600; }
+.glass i { width: 42px; height: 42px; border-radius: 14px; background: #d9772a; display: grid; place-items: center; }
+.glass svg { width: 24px; fill: none; stroke: #fff; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.glass__sum { display: flex; justify-content: space-between; gap: 24px; margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, .35); font-size: 15px; }
+
+.scene { position: relative; min-height: 560px; height: 100%; border-radius: var(--r-lg); overflow: hidden; display: grid; place-items: center; padding: 40px 24px; background: url(photos/terrace.webp) 78% 60% / cover; }
+.scene .phone { --pw: clamp(230px, min(21vw, 36svh), 300px); }
+.scene .glass { position: absolute; inset-inline-start: 24px; bottom: 28px; width: min(290px, calc(100% - 48px)); }
+.stagebox { display: grid; place-items: center; background: var(--p-surface); border-radius: var(--r-lg); overflow: hidden; padding: 40px 16px; }
+.shots { margin-top: 48px; }
+.shots .phone { --pw: 270px; }
+#app { padding-bottom: 24px !important; }
+#small-things { padding-top: 24px !important; padding-bottom: 24px !important; }
+
+.band { position: relative; min-height: 520px; border-radius: var(--r-lg); overflow: hidden; display: flex; align-items: center; padding: 56px; color: #fff; background: linear-gradient(to right, rgba(8, 12, 13, .93) 14%, rgba(8, 12, 13, .62) 46%, rgba(8, 12, 13, 0) 76%), url(photos/cafe.webp) center 60% / cover #0b0f10; }
+[dir=rtl] .band { background: linear-gradient(to left, rgba(8, 12, 13, .93) 14%, rgba(8, 12, 13, .62) 46%, rgba(8, 12, 13, 0) 76%), url(photos/cafe-rtl.webp) center 60% / cover #0b0f10; }
+.band__text { max-width: 460px; display: grid; gap: 20px; }
+.band h2, .band p { color: #fff; }
+.band p { font-size: var(--t-lead); line-height: 1.6; }
+.band .glass { position: absolute; inset-inline-end: 48px; top: 48px; width: 310px; }
+
+.feat { display: grid; gap: 12px; align-content: start; justify-items: start; padding: 28px; background: var(--p-surface); border-radius: var(--r-lg); }
+.feat .ico { width: 52px; height: 52px; border-radius: 17px; display: grid; place-items: center; background: #c4ebdf; }
+.feat svg { width: 27px; fill: none; stroke: #08735c; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#privacy .stagebox { background: var(--p-inv-surface); }
+.plan-list { display: grid; gap: var(--s-2); }
+.plan-list li { position: relative; padding-inline-start: 26px; }
+.plan-list li::before { content: ""; position: absolute; inset-inline-start: 2px; top: .42em; width: 12px; height: 7px; border: solid #08735c; border-width: 0 0 2px 2px; transform: rotate(-45deg); }
+.paid-via { display: grid; gap: var(--s-2); justify-items: start; max-width: 40ch; margin-top: 8px; }
+
+.langs { display: flex; gap: 4px; }
+.langs a { min-width: 44px; min-height: 44px; display: grid; place-items: center; border-radius: 12px; text-decoration: none; font-size: 15px; color: inherit; }
+.langs a[aria-current] { background: var(--p-surface); font-weight: 600; }
+.langs a:hover { text-decoration: underline; }
+.closing .langs { margin-inline-start: -10px; }
+
+@media (max-width: 1279px) { .nav .langs { display: none; } }
+@media (max-width: 1100px) { #privacy .grid, #pricing .grid, #faq .grid, #app .grid { row-gap: 32px; } }
+@media (min-width: 640px) and (max-width: 1100px) {
+  .shots.grid, #features .wrap > .grid, #pricing .wrap > .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .shots.grid > *, #features .wrap > .grid > *, #pricing .wrap > .grid > * { grid-column: auto; }
+  #pricing .wrap > .grid > :first-child { grid-column: 1 / -1; }
+  .shots > :nth-child(3) { display: none; }
+}
+/* one column: the hero is as tall as its words and its picture together */
+@media (max-width: 1023px) {
+  main > section.hero.hero--split, main > section.hero.hero--split > .wrap { display: block; height: auto; }
+  .hero .hero-text.hero-split { height: auto; row-gap: 32px; }
+  .hero .hero-split > .hero-visual { flex: none; width: 100%; height: auto; min-height: 0; }
+  .scene { height: 560px; min-height: 0; }
+}
+@media (max-width: 639px) {
+  main > section.section:not(.hero), footer.closing { padding-block: 80px 56px; }
+  main .btn { white-space: normal; height: auto; min-height: 44px; padding: 8px 16px; text-align: center; }
+  .scene { min-height: 0; height: 500px; padding-top: 28px; place-items: start center; }
+  .scene .phone { --pw: 240px; }
+  .band, [dir=rtl] .band { min-height: 640px; padding: 32px 24px; align-items: start; background: linear-gradient(rgba(8, 12, 13, .95) 38%, rgba(8, 12, 13, .55) 60%, rgba(8, 12, 13, .1)), url(photos/cafe.webp) 52% 100% / auto 78% no-repeat #0b0f10; }
+  .band .glass { inset-inline: 24px; top: auto; bottom: 24px; width: auto; }
+}

@@ -1,7 +1,7 @@
 /* Shared look for the legal and support pages: the same type and palette as index.html */
 :root { --bg: #ffffff; --surface: #f3f3f3; --ink: #232323; --muted: #5a5a5a; --line: #e4e4e4; }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.6 "Urbanist", system-ui, sans-serif; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.6 "Readex Pro", system-ui, sans-serif; }
 a { color: inherit; text-underline-offset: 3px; }
 .container, .doc-wrap { width: min(100% - 48px, 760px); margin-inline: auto; }
 .site-header { position: sticky; top: 0; background: var(--bg); border-bottom: 1px solid var(--line); }
