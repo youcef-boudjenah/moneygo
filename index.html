@@ -41,10 +41,6 @@
 <link rel="stylesheet" href="assets/ui/base.css">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="assets/backgrounds/backgrounds.js"></script>
-<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<link rel="modulepreload" href="assets/moments/moments.js">
-<link rel="modulepreload" href="assets/moments/lib.js">
-<link rel="modulepreload" href="assets/moments/line-carries-colour/moment.js">
 <!-- page CSS: the phone and the app's own screens, drawn as live HTML in MoneyGo's real dark theme -->
 <style>
   .stagebox { display: grid; place-items: center; background: var(--p-surface); border-radius: var(--r-lg); overflow: hidden; }
@@ -65,14 +61,19 @@
   .scr__ic { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; font-size: 10px; font-weight: 700; }
   .scr__bar { height: 5px; border-radius: 9px; background: #22323d; overflow: hidden; } .scr__bar span { display: block; height: 100%; border-radius: 9px; background: #16a085; }
   .scr__keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: auto; }
-  .scr__keys span { aspect-ratio: 1.5; border-radius: 99px; background: #0b141a; display: grid; place-items: center; font-size: 15px; font-weight: 600; }
+  .scr__keys span { aspect-ratio: 1.85; border-radius: 99px; background: #0b141a; display: grid; place-items: center; font-size: 15px; font-weight: 600; }
   .scr__save { margin-top: 6px; border-radius: 99px; background: #16a085; color: #fff; text-align: center; padding: 9px; font-weight: 600; }
   .scr__chips { display: flex; gap: 5px; flex-wrap: wrap; } .scr__chips span { border: 1px solid #2a3c47; border-radius: 99px; padding: 3px 8px; font-size: 9.5px; } .scr__chips .on { border-color: #16a085; color: #3ddc97; }
   .pie { width: 120px; aspect-ratio: 1; border-radius: 50%; margin: 6px auto; background: conic-gradient(#16a085 0 38%, #3b82f6 38% 61%, #f59e0b 61% 79%, #ef4444 79% 90%, #64748b 90%); -webkit-mask: radial-gradient(circle, transparent 46%, #000 47%); mask: radial-gradient(circle, transparent 46%, #000 47%); }
-  .hero .stagebox { height: 100%; min-height: 0; }
-  .hero .device { --dw: clamp(220px, 21vw, 300px); }
+  /* system.css locks each section to one screen, which overlaps on short windows: size to content instead */
+  main > section.section:not(.hero), footer.closing { display: block; height: auto; min-height: 0; padding-block: 104px 88px; }
+  main > section.section:not(.hero) > .wrap, footer.closing > .wrap { height: auto; }
+  main > section.hero.hero--split { display: grid; grid-template-columns: minmax(0, 1fr); height: auto; min-height: 100svh; }
+  main > section.hero.hero--split > .wrap { height: auto; }
+  .hero .stagebox { height: 100%; min-height: 0; padding-block: 32px; }
+  .hero .device { --dw: clamp(236px, min(21vw, 34svh), 300px); }
   .phones { margin-top: var(--s-6); }
-  .phones .device { --dw: clamp(200px, 19vw, 268px); }
+  .phones .device { --dw: 264px; }
   .plan-list { display: grid; gap: var(--s-2); }
   .plan-list li { padding-left: 22px; position: relative; } .plan-list li::before { content: ""; position: absolute; left: 0; top: .55em; width: 10px; height: 6px; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); }
   .privacy-visual { grid-row: span 2; min-height: 600px; background: var(--p-inv-surface); }
@@ -80,21 +81,30 @@
   .phones .stagebox { padding-block: var(--s-6); }
   .paid-via { display: grid; gap: var(--s-2); justify-items: start; max-width: 40ch; }
   .paid-via .ic { flex: none; }
-  #features .panel { --p-h: 120px; display: grid; place-items: center; padding: 16px; }
+  #features .grid { row-gap: 40px; }
+  #features .card { display: flex; flex-direction: column; }
+  #features .card > p { margin-bottom: 20px; }
+  .paid-via { margin-top: 8px; }
+  @media (max-width: 1100px) { #privacy .grid, #pricing .grid, #faq .grid { row-gap: 32px; } }
+  #features .panel { flex: none; height: auto; min-height: 168px; margin-top: auto; display: grid; place-items: center; padding: 20px; background: var(--p-surface); border: 0; }
+  #features .panel::before, #features .panel::after { display: none; }
   .mini { width: min(100%, 300px); background: #0f1a22; color: #e8f0ee; font: 500 11px/1.35 var(--font-text); border-radius: 14px; padding: 12px; display: grid; gap: 8px; box-shadow: 0 16px 30px -20px rgba(0,0,0,.5); }
   .mini .scr__big { font-size: 18px; }
-  .fcard .stagebox { height: 220px; place-items: end center; padding-top: var(--s-5); }
-  .fcard .device { --dw: 230px; margin-bottom: -210px; }
-  @media (max-width: 1023px) { .phones .stagebox:nth-child(3) { display: none; } .phones .stagebox { grid-column: span 6; } }
+  @media (min-width: 640px) and (max-width: 1100px) {
+    .phones.grid, #features .wrap > .grid, #pricing .wrap > .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .phones.grid > *, #features .wrap > .grid > *, #pricing .wrap > .grid > * { grid-column: auto; }
+    #pricing .wrap > .grid > :first-child { grid-column: 1 / -1; }
+    .phones .stagebox:nth-child(3) { display: none; }
+  }
   @media (max-width: 359px) { .nav__logo img { display: none; } }
   @media (max-width: 639px) {
-    .phones .stagebox:nth-child(2) { display: none; } .phones .stagebox { grid-column: 1 / -1; }
+    .phones .stagebox:nth-child(n+2) { display: none; } .phones .stagebox { grid-column: 1 / -1; }
     #features .card:nth-child(n+3) .panel { display: none; }
     .privacy-visual { display: none; }
-    .hero .scr__trio, .hero .scr__row, .hero .scr__card { display: none; }
-    .phones .device { --dw: 240px; }
-    .hero .device { --dw: 170px; margin-top: 24px; }
-    .hero .stagebox { place-items: start center; }
+    .phones .device { --dw: 256px; }
+    main > section.section:not(.hero), footer.closing { padding-block: 80px 56px; }
+    .hero .device { --dw: 250px; }
+    .hero .stagebox { height: 340px; padding-block: 24px 0; place-items: start center; }
   }
 </style>
 </head>
@@ -102,7 +112,7 @@
 <!-- type: software
      deal: hero split, nav nav-centre, close close-type, footer footer-columns, rhythm space, buttons tonal, mark: the client's own icon
      palette white-mint-tiles (the first dealt, soot-pale-lime, clashed with the app's teal icon), type urbanist
-     moments: line-carries-colour on #privacy (the section that says the data stays on the phone changes ground) -->
+     moments: none -->
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Skip to content</a>
@@ -238,12 +248,12 @@
     </div>
   </section>
 
-  <section class="section ground-inverse" id="privacy" aria-labelledby="privacy-h" data-moment="line-carries-colour" data-moment-opts='{"from": "base"}'>
+  <section class="section ground-inverse" id="privacy" aria-labelledby="privacy-h">
     <div class="wrap">
       <div class="grid">
         <div class="span-6 section-head">
           <h2 id="privacy-h">Your spending stays on your Android phone</h2>
-          <p>MoneyGo has no account and no server. The database lives in the app's own storage, and only a backup file you make yourself ever leaves it.</p>
+          <p>MoneyGo has no account. Your purchases are saved in the app's own storage, and leave it only in a backup or export you make. The network is used for ads, exchange rates and Google Play.</p>
         </div>
         <div class="span-6 start-7 stagebox privacy-visual" role="img" aria-label="The MoneyGo backup screen: data stored on this phone, last backup made by hand">
           <div class="device"><div class="scr">
@@ -273,35 +283,31 @@
       <div class="grid">
         <div class="span-4 stack-4">
           <h2 id="pricing-h">Pricing</h2>
-          <p>Both plans log purchases, keep budgets and goals, and store everything offline. Pro removes the ads and opens the deeper reports.</p>
-          <div class="paid-via"><img class="ic ic-40" src="assets/icons/google-play.svg" alt="Google Play" width="36" height="40"><p>Pro is paid and cancelled through Google Play, like any other app subscription.</p></div>
+          <p>Both plans have the same features. Premium removes the ads.</p>
+          <div class="paid-via"><img class="ic ic-40" src="assets/icons/google-play.svg" alt="Google Play" width="36" height="40"><p>Premium is paid and cancelled through Google Play, like any other app subscription.</p></div>
           <a class="link" href="#faq">Read about cancelling</a>
         </div>
         <article class="card card--plan span-4 start-5">
           <h3>Free</h3>
           <p class="muted">For tracking the month</p>
-          <div class="price"><span class="t-stat">0 $</span></div>
+          <div class="price"><span class="t-stat">$0</span></div>
           <a class="btn btn--secondary apk-dl" href="https://github.com/youcef-boudjenah/moneygo/releases/latest/download/MoneyGo.apk">Download the APK</a>
           <ul class="plan-list">
-            <li>Unlimited purchases and wallets</li>
-            <li>Budgets and savings goals</li>
-            <li>Monthly category report</li>
-            <li>Planned bills with reminders</li>
-            <li>Search, CSV export and backups</li>
-            <li>A small banner on some screens</li>
+            <li>Every feature in the app</li>
+            <li>Budgets, savings goals and reports</li>
+            <li>CSV export and ZIP backups</li>
+            <li>Ads on some screens</li>
           </ul>
         </article>
         <article class="card card--plan is-featured span-4 start-9">
-          <h3>Pro</h3>
-          <p class="muted">19.99 $ a year, or 2.99 $ a month</p>
-          <div class="price"><span class="t-stat">1.67 $</span><span class="muted">a month, billed yearly</span></div>
+          <h3>Premium</h3>
+          <p class="muted">$19.99 a year, or $2.99 a month</p>
+          <div class="price"><span class="t-stat">$1.67</span><span class="muted">a month, billed yearly</span></div>
           <a class="btn btn--primary" href="#faq">See how to upgrade</a>
           <ul class="plan-list">
+            <li>Everything in Free</li>
             <li>No ads anywhere</li>
-            <li>Month against month comparisons</li>
-            <li>CSV and PDF report export</li>
-            <li>Every colour and icon for categories</li>
-            <li>Unlimited budgets</li>
+            <li>Supports new versions of the app</li>
             <li>Cancel any time in Google Play</li>
           </ul>
         </article>
@@ -319,8 +325,8 @@
         </div>
         <div class="faq span-6 start-7">
           <div class="faq__item"><h3>How do I install the MoneyGo APK?</h3><p>Download it on your phone, open the file and allow installs from your browser once. Android keeps your data when the next version installs over it.</p></div>
-          <div class="faq__item"><h3>How do I upgrade the app to Pro?</h3><p>Open Profile, then MoneyGo Premium, and pick the monthly or yearly plan. Payment runs through Google Play.</p></div>
-          <div class="faq__item"><h3>How do I cancel the Pro plan?</h3><p>In Google Play, open Payments and subscriptions. Cancel at least a day before the renewal and Pro stays on until the period ends.</p></div>
+          <div class="faq__item"><h3>How do I upgrade the app to Premium?</h3><p>Open Profile, then MoneyGo Premium, and pick the monthly or yearly plan. Payment runs through Google Play.</p></div>
+          <div class="faq__item"><h3>How do I cancel the Premium plan?</h3><p>In Google Play, open Payments and subscriptions. Cancel at least a day before the renewal and Premium stays on until the period ends.</p></div>
           <div class="faq__item"><h3>Can I move my MoneyGo data to a new phone?</h3><p>Open Profile, then Privacy &amp; Data, and save a backup ZIP. Copy it to the new phone and import it there.</p></div>
         </div>
       </div>
